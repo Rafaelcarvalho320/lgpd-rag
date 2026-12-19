@@ -1,0 +1,408 @@
+[
+ {
+  "q": "Posso pedir para uma loja apagar tudo o que ela sabe sobre mim?",
+  "articles": [
+   "18",
+   "16"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Minha biometria tem proteção especial?",
+  "articles": [
+   "5",
+   "11"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "A empresa precisa me avisar se meus dados vazarem?",
+  "articles": [
+   "48"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Qual é o valor máximo da multa?",
+  "articles": [
+   "52"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "A lei vale para uma empresa estrangeira que vende para brasileiros?",
+  "articles": [
+   "3"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Preciso de autorização dos pais para cadastrar uma criança?",
+  "articles": [
+   "14"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Um robô negou meu crédito, posso contestar?",
+  "articles": [
+   "20"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Posso voltar atrás depois de ter aceitado o uso dos meus dados?",
+  "articles": [
+   "8",
+   "18"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "O que faz o DPO?",
+  "articles": [
+   "41"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Dá para mandar dados de clientes para um servidor fora do Brasil?",
+  "articles": [
+   "33"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Quem paga o prejuízo se meus dados forem usados errado?",
+  "articles": [
+   "42"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Minha agenda pessoal de telefones precisa seguir essa lei?",
+  "articles": [
+   "4"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Em que casos dá para usar dados sem pedir consentimento?",
+  "articles": [
+   "7",
+   "11"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Dados embaralhados que não identificam ninguém entram na lei?",
+  "articles": [
+   "12",
+   "5"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "O governo pode repassar meus dados para uma empresa privada?",
+  "articles": [
+   "26",
+   "27"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Quem fiscaliza o cumprimento da LGPD?",
+  "articles": [
+   "55-J",
+   "55-A",
+   "55-K",
+   "5"
+  ],
+  "split": "dev"
+ },
+ {
+  "q": "Qual é a melhor receita de bolo de cenoura?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Quantos dias de férias um empregado CLT tem por ano?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Como faço para tirar passaporte?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Qual é a alíquota do imposto de renda?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Quem ganhou a Copa do Mundo de 2002?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Posso devolver um produto comprado pela internet em sete dias?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Qual é a pena para o crime de furto?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Como instalar o Python no Windows?",
+  "articles": [],
+  "split": "dev"
+ },
+ {
+  "q": "Quais informações contam como sensíveis?",
+  "articles": [
+   "5"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Em quanto tempo a empresa tem que me responder quais dados tem?",
+  "articles": [
+   "19"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quero levar meu histórico para um concorrente, tenho esse direito?",
+  "articles": [
+   "18"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Meu cadastro está com o endereço errado, como corrijo?",
+  "articles": [
+   "18"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Um jornal precisa seguir a LGPD numa reportagem?",
+  "articles": [
+   "4"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "A polícia investigando um crime está sujeita a essa lei?",
+  "articles": [
+   "4"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Letras miúdas no contrato valem como autorização?",
+  "articles": [
+   "8"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "O que significa legítimo interesse?",
+  "articles": [
+   "10",
+   "7"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Plano de saúde pode usar meus exames para decidir se me aceita?",
+  "articles": [
+   "11"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Depois que o serviço acaba, a empresa pode guardar meus dados?",
+  "articles": [
+   "16",
+   "15"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Que medidas técnicas contra invasão são exigidas?",
+  "articles": [
+   "46",
+   "49"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "A empresa terceirizada que processa a folha também responde?",
+  "articles": [
+   "42",
+   "39"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Em que situação a empresa se livra da culpa por um dano?",
+  "articles": [
+   "43"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Preciso documentar o que faço com os dados?",
+  "articles": [
+   "37"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "O que é um relatório de impacto?",
+  "articles": [
+   "5",
+   "38"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Pesquisador de universidade pode usar prontuários de pacientes?",
+  "articles": [
+   "13",
+   "11"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Ter um bom programa de governança diminui a punição?",
+  "articles": [
+   "52",
+   "50"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quantos diretores comandam a ANPD?",
+  "articles": [
+   "55-D"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quem participa do conselho nacional de privacidade?",
+  "articles": [
+   "58-A"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Um órgão público que descumpre a lei sofre o quê?",
+  "articles": [
+   "31",
+   "52"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Posso entrar na justiça junto com outras vítimas?",
+  "articles": [
+   "22",
+   "42"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "O aplicativo pode exigir mais dados de um menor do que precisa?",
+  "articles": [
+   "14"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quais princípios devo respeitar ao coletar dados?",
+  "articles": [
+   "6"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quem decide por que e como os dados são usados?",
+  "articles": [
+   "5"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Banco do Brasil segue as regras de governo ou de empresa?",
+  "articles": [
+   "24"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Podem me prejudicar porque exerci meus direitos?",
+  "articles": [
+   "21"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Como um país é considerado seguro para receber dados?",
+  "articles": [
+   "34"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Quando a lei começou a valer?",
+  "articles": [
+   "65"
+  ],
+  "split": "test"
+ },
+ {
+  "q": "Qual é o prazo para abrir um MEI?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Qual é a capital da Austrália?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Como renovar a carteira de motorista?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Quanto tempo dura a licença-maternidade?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Qual vacina devo tomar antes de viajar?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "O vizinho pode fazer barulho depois das dez da noite?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Quem pode se candidatar a vereador?",
+  "articles": [],
+  "split": "test"
+ },
+ {
+  "q": "Como calcular a área de um círculo?",
+  "articles": [],
+  "split": "test"
+ }
+]

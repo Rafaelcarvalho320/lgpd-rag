@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lgpd-rag"
+version = "0.1.0"
+description = "Retrieval-augmented answers about the Brazilian data protection law (LGPD), with measured retrieval, verified quotes and a system that says when it does not know."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rafael Penço de Carvalho", email = "102534725+Rafaelcarvalho320@users.noreply.github.com" }]
+keywords = ["rag", "retrieval", "evaluation", "evals", "lgpd", "llm", "embeddings", "bm25", "hybrid-search"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = ["fastembed>=0.7", "numpy>=1.26", "snowballstemmer>=2.2"]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.60"]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+lgpd-rag = "lgpd_rag.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rafaelcarvalho320/lgpd-rag"
+Issues = "https://github.com/Rafaelcarvalho320/lgpd-rag/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lgpd_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests", "scripts"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# Portuguese legal text uses § and º, which look like typos to this rule.
+# SIM905 would turn the stopword block into a list with one word per line.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["fastembed.*", "snowballstemmer.*", "anthropic.*"]
+ignore_missing_imports = true
