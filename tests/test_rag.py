@@ -157,12 +157,14 @@ def test_quote_must_exist_in_the_passage() -> None:
             verify(invented, CHUNKS[0])
 
 
-def fake_client(cited: str | None, sent: dict[str, Any]) -> Any:
+def fake_client(
+    cited: str | None, sent: dict[str, Any], stop_reason: str = "end_turn"
+) -> Any:
     def create(**request: Any) -> Any:
         sent.update(request)
         citation = Fake(document_index=1, cited_text=cited)
         block = Fake(type="text", text="Late.", citations=[citation] if cited else None)
-        return Fake(content=[block])
+        return Fake(content=[block], stop_reason=stop_reason)
 
     return Fake(messages=Fake(create=create))
 
@@ -171,7 +173,7 @@ def test_answer_carries_the_article_it_quotes() -> None:
     sent: dict[str, Any] = {}
     answer = ask_claude("O que ele faz?", CHUNKS, fake_client("cachorro late", sent))
     assert answer.text == "Late."
-    assert answer.grounded
+    assert answer.grounded and answer.complete
     assert answer.quotes[0].article == "2"
     *documents, question = sent["messages"][0]["content"]
     assert [d["source"]["data"] for d in documents] == [c.text for c in CHUNKS]
@@ -182,3 +184,16 @@ def test_invented_quote_is_an_error_and_no_quote_is_flagged() -> None:
     with pytest.raises(UnverifiedQuote):
         ask_claude("?", CHUNKS, fake_client("cachorro voa", {}))
     assert not ask_claude("?", CHUNKS, fake_client(None, {})).grounded
+
+
+@pytest.mark.parametrize("reason", ["max_tokens", "refusal"])
+def test_cut_or_declined_answer_is_not_complete(reason: str) -> None:
+    answer = ask_claude("?", CHUNKS, fake_client("cachorro late", {}, reason))
+    assert answer.grounded and not answer.complete
+    assert answer.stop_reason == reason
+
+
+def test_cap_leaves_room_for_thinking() -> None:
+    sent: dict[str, Any] = {}
+    ask_claude("?", CHUNKS, fake_client(None, sent))
+    assert sent["max_tokens"] >= 8_000

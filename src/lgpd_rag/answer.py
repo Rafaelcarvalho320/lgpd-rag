@@ -11,6 +11,9 @@ from typing import Any
 from lgpd_rag.corpus import Chunk
 
 DEFAULT_MODEL = "claude-haiku-5-5"
+# Claude Haiku 5.5 thinks before it answers, and the thinking counts against
+# this cap: at 1024 a hard question could end before the answer began.
+MAX_TOKENS = 16_000
 
 SYSTEM = """\
 Você responde perguntas sobre a LGPD usando somente os trechos da lei fornecidos.
@@ -28,6 +31,12 @@ class Quote:
 class Answer:
     text: str
     quotes: tuple[Quote, ...]
+    stop_reason: str = "end_turn"
+
+    @property
+    def complete(self) -> bool:
+        """False when the model was cut off or declined: the text is partial."""
+        return self.stop_reason in ("end_turn", "stop_sequence")
 
     @property
     def grounded(self) -> bool:
@@ -75,7 +84,7 @@ def ask_claude(
     ]
     response = client.messages.create(
         model=model or os.environ.get("LGPD_RAG_MODEL", DEFAULT_MODEL),
-        max_tokens=1024,
+        max_tokens=MAX_TOKENS,
         system=SYSTEM,
         messages=[
             {
@@ -93,4 +102,4 @@ def ask_claude(
         for citation in getattr(block, "citations", None) or []:
             source = chunks[citation.document_index]
             quotes[verify(citation.cited_text, source)] = None
-    return Answer(text.strip(), tuple(quotes))
+    return Answer(text.strip(), tuple(quotes), response.stop_reason)

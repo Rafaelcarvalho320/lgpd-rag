@@ -44,7 +44,11 @@ def _ask(question: str, generate: bool) -> int:
     print(answer.text)
     for quote in answer.quotes:
         print(f"\n  art. {quote.article}: “{quote.text}”")
-    if not answer.grounded:
+    if answer.stop_reason == "refusal":
+        print("\n(o modelo recusou responder a esta pergunta)")
+    elif not answer.complete:
+        print("\n(a resposta foi interrompida antes do fim: não confie nela)")
+    elif not answer.grounded:
         print("\n(resposta sem citação da lei: não confie nela)")
     return 0
 
